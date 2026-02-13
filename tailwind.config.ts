@@ -32,6 +32,9 @@ const config: Config = {
         fadeIn: { from: { opacity: '0' }, to: { opacity: '1' } },
         slideUp: { from: { opacity: '0', transform: 'translateY(24px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
       },
+      fontSize: {
+        'hero': ['clamp(2.5rem, 8vw, 7.5rem)', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+      },
     },
   },
   plugins: [],

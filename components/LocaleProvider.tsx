@@ -31,10 +31,11 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
 
   const t = useCallback(
     (key: string): string => {
-      if (!mounted) return key;
-      const dict = translations[locale] as Dict;
+      const activeLocale = mounted ? locale : 'en';
+      const dict = (translations[activeLocale] ?? translations.en) as Dict;
       const value = getNested(dict as unknown as Record<string, unknown>, key);
-      return (value as string) ?? key;
+      const str = typeof value === 'string' ? value : null;
+      return str ?? key;
     },
     [locale, mounted]
   );

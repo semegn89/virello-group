@@ -83,9 +83,17 @@ export default function CatalogPage() {
 
       <SectionSlide id="products" gradient={false}>
         <div className="w-full">
-          <p className="mb-6 text-zinc-400">
-            {filtered.length} {filtered.length === 1 ? 'item' : 'items'}
-          </p>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-zinc-400">
+              {filtered.length} {filtered.length === 1 ? 'item' : 'items'} · <span className="text-accent">{t('catalog.moq')}</span>
+            </p>
+            <Link
+              href="/order"
+              className="rounded-xl border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-medium text-accent transition hover:bg-accent/20"
+            >
+              {t('catalog.requestQuote')}
+            </Link>
+          </div>
           <motion.div
             layout
             className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
@@ -106,21 +114,22 @@ export default function CatalogPage() {
                     hidden: { opacity: 0, y: 16 },
                     visible: { opacity: 1, y: 0 },
                   }}
-                  className="flex flex-col rounded-xl border border-border bg-surfaceElevated/80 p-4 transition hover:border-accent/30"
+                  className="flex flex-col rounded-xl border border-border bg-surfaceElevated/80 p-5 transition hover:border-accent/30"
                 >
                   <div className="flex justify-between gap-2">
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <p className="font-mono text-xs text-accent">{product.sku}</p>
                       <h3 className="mt-1 font-medium text-white">{product.name}</h3>
                       {product.description && (
                         <p className="mt-1 text-sm text-zinc-500">{product.description}</p>
                       )}
+                      <p className="mt-2 text-xs text-zinc-500">{t('catalog.moq')}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => !added && addItem({ sku: product.sku, name: product.name, qty: 1 })}
                       disabled={added}
-                      className="shrink-0 rounded-lg border border-border bg-white/5 p-2 text-zinc-400 transition hover:bg-accent/20 hover:text-accent disabled:border-accent/50 disabled:bg-accent/10 disabled:text-accent"
+                      className="shrink-0 rounded-lg border border-border bg-white/5 px-3 py-2 text-xs font-medium text-zinc-400 transition hover:bg-accent/20 hover:text-accent disabled:border-accent/50 disabled:bg-accent/10 disabled:text-accent"
                       aria-label={added ? t('catalog.inRequest') : t('catalog.addToRequest')}
                     >
                       {added ? <Check size={20} /> : <Plus size={20} />}
@@ -141,7 +150,7 @@ export default function CatalogPage() {
               href="/order"
               className="rounded-xl bg-accent px-6 py-3 text-sm font-medium text-surface hover:bg-accent/90"
             >
-              {t('order.title')}
+              {t('catalog.requestQuote')} / {t('order.title')}
             </Link>
           </div>
         </div>

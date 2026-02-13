@@ -13,7 +13,7 @@ html {
   scroll-behavior: smooth;
 }
 
-html.snap scroll-snap-type {
+html.snap {
   scroll-snap-type: y mandatory;
 }
 

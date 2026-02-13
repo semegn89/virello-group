@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { SectionSlide, SlideTitle } from '@/components/SectionSlide';
 import { useLocale } from '@/components/LocaleProvider';
 import { cookiesContent } from '@/content/cookies';
@@ -34,15 +33,10 @@ export default function CookiesPage() {
 
       {content.sections.map((section, i) => (
         <SectionSlide key={i} id={`cookies-${i}`} gradient={false}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-3xl"
-          >
+          <div className="max-w-3xl">
             <h2 className="font-display text-xl font-semibold text-white">{section.title}</h2>
             <div className="mt-4 whitespace-pre-line text-zinc-400">{section.body}</div>
-          </motion.div>
+          </div>
         </SectionSlide>
       ))}
 

@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { SectionSlide, SlideTitle } from '@/components/SectionSlide';
 import { useLocale } from '@/components/LocaleProvider';
 import { privacyContent } from '@/content/privacy';
@@ -22,15 +21,10 @@ export default function PrivacyPage() {
 
       {content.sections.map((section, i) => (
         <SectionSlide key={i} id={`privacy-${i}`} gradient={false}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-3xl"
-          >
+          <div className="max-w-3xl">
             <h2 className="font-display text-xl font-semibold text-white">{section.title}</h2>
             <div className="mt-4 whitespace-pre-line text-zinc-400">{section.body}</div>
-          </motion.div>
+          </div>
         </SectionSlide>
       ))}
     </>
