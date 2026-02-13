@@ -21,20 +21,31 @@ export function Nav() {
   const { t, locale, setLocale } = useLocale();
   const [open, setOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 80);
       const doc = document.documentElement;
       const total = doc.scrollHeight - doc.clientHeight;
-      setScrollProgress(total > 0 ? (window.scrollY / total) * 100 : 0);
+      setScrollProgress(total > 0 ? (y / total) * 100 : 0);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [pathname]);
 
+  const headerSolid = pathname !== '/' || scrolled;
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-surfaceGlass backdrop-blur-xl">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        headerSolid
+          ? 'border-b border-white/10 bg-surface/90 backdrop-blur-xl'
+          : 'border-b border-transparent bg-transparent'
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="font-display text-lg font-semibold tracking-tight text-white">
           VIRELLO GROUP

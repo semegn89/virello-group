@@ -2,34 +2,35 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Package, Handshake, Shield, MapPin, Users, FileCheck, Network, Scale, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Package, Handshake, Shield, MapPin, FileCheck, Network, FileText, Truck, CheckCircle2 } from 'lucide-react';
 import { SectionSlide, SlideTitle, SlideSubtitle } from '@/components/SectionSlide';
 import { useLocale } from '@/components/LocaleProvider';
 
-const container = {
+const staggerContainer = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.05 },
+    transition: { staggerChildren: 0.08, delayChildren: 0.05 },
   },
 };
 
-const item = {
-  hidden: { opacity: 0, y: 28 },
+const staggerItem = {
+  hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
 };
+
+const heroEase = [0.22, 1, 0.36, 1] as const;
 
 export default function HomePage() {
   const { t } = useLocale();
 
   return (
     <>
-      {/* Hero */}
+      {/* Hero — 100vh, gradient anim, motion headline */}
       <section
         id="hero"
-        className="relative flex min-h-screen min-h-[100dvh] flex-col items-center justify-center px-4 py-24 sm:px-6 lg:px-8 scroll-snap-start scroll-snap-always"
+        className="relative flex min-h-screen min-h-[100dvh] flex-col items-center justify-center px-4 py-24 sm:px-6 lg:px-8 scroll-snap-start scroll-snap-always overflow-hidden"
       >
-        {/* Background image - Pexels 3617166 */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
@@ -37,38 +38,51 @@ export default function HomePage() {
           }}
           aria-hidden
         />
-        <div className="absolute inset-0 bg-surface/85 backdrop-blur-[1px]" aria-hidden />
-        <div className="absolute inset-0 bg-gradient-to-b from-surface/60 via-transparent to-surface/80" aria-hidden />
-        <div className="relative z-10 text-center">
-          <h1 className="font-display text-hero font-bold tracking-tight text-white drop-shadow-lg">
+        <div className="absolute inset-0 bg-surface/80 backdrop-blur-[1px] hero-gradient-anim" aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-b from-surface/70 via-transparent to-surface/90" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.02]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }} aria-hidden />
+        <motion.div
+          className="relative z-10 max-w-4xl text-center"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: heroEase }}
+        >
+          <motion.h1
+            className="font-display text-4xl font-bold leading-tight tracking-tight text-white drop-shadow-lg sm:text-5xl md:text-5xl"
+            initial={{ scale: 1.04, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.8, ease: heroEase, delay: 0.1 }}
+          >
             {t('home.heroTitle')}
-          </h1>
-          <p className="mx-auto mt-8 max-w-2xl text-lg text-zinc-300 drop-shadow-md sm:text-xl md:text-2xl">
+          </motion.h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-tight text-zinc-300 drop-shadow-md sm:text-xl">
             {t('home.heroSub')}
           </p>
-          <div className="mt-12 flex flex-wrap justify-center gap-4">
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-medium text-surface transition hover:bg-accent/90 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-medium text-surface transition hover:bg-accent/90 focus-visible:ring-2 focus-visible:ring-accent"
             >
               {t('home.ctaRequest')}
               <ArrowRight size={18} />
             </Link>
             <Link
               href="/order"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur transition hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-xl transition hover:bg-white/10 hover:border-white/30"
             >
               {t('home.ctaOrder')}
             </Link>
           </div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* What we do */}
+      {/* What We Do — glass cards, hover scale + shadow */}
       <SectionSlide id="what-we-do">
-        <motion.div variants={container} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-80px' }}>
+        <motion.div variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-80px' }}>
           <SlideTitle>{t('home.whatWeDo')}</SlideTitle>
-          <motion.div variants={item} className="mt-12 grid gap-6 sm:grid-cols-3">
+          <p className="mt-2 text-lg font-medium text-zinc-400">{t('home.whatWeDoSub')}</p>
+          <p className="mt-1 max-w-2xl text-zinc-500">{t('home.whatWeDoDesc')}</p>
+          <motion.div variants={staggerItem} className="mt-10 grid gap-6 sm:grid-cols-3">
             {[
               { icon: Package, titleKey: 'home.card1Title', descKey: 'home.card1Desc' },
               { icon: Handshake, titleKey: 'home.card2Title', descKey: 'home.card2Desc' },
@@ -76,8 +90,9 @@ export default function HomePage() {
             ].map(({ icon: Icon, titleKey, descKey }) => (
               <motion.div
                 key={titleKey}
-                variants={item}
-                className="rounded-2xl border border-border bg-surfaceElevated/80 p-6 backdrop-blur transition hover:border-accent/30"
+                variants={staggerItem}
+                whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
+                className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition-shadow hover:border-accent/30 hover:shadow-lg hover:shadow-accent/5"
               >
                 <Icon className="text-accent" size={32} />
                 <h3 className="mt-4 font-display text-lg font-semibold text-white">{t(titleKey)}</h3>
@@ -88,95 +103,74 @@ export default function HomePage() {
         </motion.div>
       </SectionSlide>
 
-      {/* Authority / Operational Model */}
-      <SectionSlide id="authority">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-            {t('home.authorityTitle')}
-          </h2>
-          <p className="mt-4 text-lg text-zinc-400">{t('home.authoritySub')}</p>
-        </motion.div>
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {[
-            { icon: FileCheck, titleKey: 'home.operationalModel', descKey: 'home.operationalModelDesc' },
-            { icon: Network, titleKey: 'home.supplyNetwork', descKey: 'home.supplyNetworkDesc' },
-            { icon: Scale, titleKey: 'home.contractBased', descKey: 'home.contractBasedDesc' },
-            { icon: ShieldCheck, titleKey: 'home.compliance', descKey: 'home.complianceDesc' },
-          ].map(({ icon: Icon, titleKey, descKey }) => (
-            <motion.div
-              key={titleKey}
-              variants={item}
-              className="rounded-2xl border border-border bg-surfaceElevated/70 p-6 backdrop-blur transition hover:border-accent/40"
-            >
-              <Icon className="text-accent" size={28} />
-              <h3 className="mt-4 font-display font-semibold text-white">{t(titleKey)}</h3>
-              <p className="mt-2 text-sm text-zinc-400">{t(descKey)}</p>
-            </motion.div>
-          ))}
+      {/* Operational Framework — 4 blocks, no numbers */}
+      <SectionSlide id="framework">
+        <motion.div variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+          <SlideTitle>{t('home.frameworkTitle')}</SlideTitle>
+          <p className="mt-2 text-lg font-medium text-zinc-400">{t('home.frameworkSub')}</p>
+          <p className="mt-1 max-w-2xl text-zinc-500">{t('home.frameworkDesc')}</p>
+          <motion.div variants={staggerItem} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: FileCheck, key: 'home.framework1' },
+              { icon: Network, key: 'home.framework2' },
+              { icon: FileText, key: 'home.framework3' },
+              { icon: Truck, key: 'home.framework4' },
+            ].map(({ icon: Icon, key }) => (
+              <motion.div
+                key={key}
+                variants={staggerItem}
+                whileHover={{ scale: 1.02 }}
+                className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition-shadow hover:border-accent/30 hover:shadow-lg hover:shadow-accent/5"
+              >
+                <Icon className="text-accent" size={28} />
+                <h3 className="mt-4 font-display font-semibold text-white">{t(key)}</h3>
+              </motion.div>
+            ))}
+          </motion.div>
         </motion.div>
       </SectionSlide>
 
       {/* Verticals */}
       <SectionSlide id="verticals">
-        <SlideTitle>{t('home.verticals')}</SlideTitle>
-        <SlideSubtitle>
-          CAEN 4690, 4619, 4639, 4673 — wholesale and intermediation across key segments.
-        </SlideSubtitle>
-        <motion.ul
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mt-12 grid gap-4 sm:grid-cols-2"
-        >
-          {['home.vertical1', 'home.vertical2', 'home.vertical3', 'home.vertical4'].map((key) => (
-            <motion.li
-              key={key}
-              variants={item}
-              className="rounded-xl border border-border bg-surfaceElevated/60 py-4 pl-6 pr-4"
-            >
-              <span className="text-zinc-300">{t(key)}</span>
-            </motion.li>
-          ))}
-        </motion.ul>
+        <motion.div variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+          <SlideTitle>{t('home.verticals')}</SlideTitle>
+          <p className="mt-2 text-lg font-medium text-zinc-400">{t('home.verticalsSub')}</p>
+          <p className="mt-1 max-w-2xl text-zinc-500">{t('home.verticalsDesc')}</p>
+          <motion.ul variants={staggerItem} className="mt-10 grid gap-4 sm:grid-cols-2">
+            {['home.vertical1', 'home.vertical2', 'home.vertical3', 'home.vertical4'].map((key) => (
+              <motion.li
+                key={key}
+                variants={staggerItem}
+                className="rounded-xl border border-white/10 bg-white/5 py-4 pl-6 pr-4 backdrop-blur-sm"
+              >
+                <span className="text-zinc-300">{t(key)}</span>
+              </motion.li>
+            ))}
+          </motion.ul>
+        </motion.div>
       </SectionSlide>
 
-      {/* How we work — process timeline */}
+      {/* How We Work — timeline */}
       <SectionSlide id="how-we-work">
-        <SlideTitle>{t('home.howWeWork')}</SlideTitle>
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          className="mt-16 relative"
-        >
-          <div className="absolute left-6 top-12 bottom-12 w-px bg-gradient-to-b from-accent/60 via-accent/30 to-transparent hidden lg:block" aria-hidden />
-          <div className="grid gap-10 lg:grid-cols-4 lg:gap-8">
+        <motion.div variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true }} className="relative">
+          <SlideTitle>{t('home.howWeWork')}</SlideTitle>
+          <p className="mt-2 text-lg font-medium text-zinc-400">{t('home.howWeWorkSub')}</p>
+          <p className="mt-1 max-w-2xl text-zinc-500">{t('home.howWeWorkDesc')}</p>
+          <div className="absolute left-6 top-24 bottom-24 w-px bg-gradient-to-b from-accent/50 to-transparent hidden lg:block" aria-hidden />
+          <div className="mt-12 grid gap-8 lg:grid-cols-4 lg:gap-6">
             {[
               { step: '1', titleKey: 'home.step1', descKey: 'home.step1Desc' },
               { step: '2', titleKey: 'home.step2', descKey: 'home.step2Desc' },
               { step: '3', titleKey: 'home.step3', descKey: 'home.step3Desc' },
               { step: '4', titleKey: 'home.step4', descKey: 'home.step4Desc' },
             ].map(({ step, titleKey, descKey }) => (
-              <motion.div key={step} variants={item} className="relative flex gap-4 lg:flex-col">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-accent/60 bg-surfaceElevated text-sm font-bold text-accent shadow-lg shadow-accent/10">
+              <motion.div key={step} variants={staggerItem} className="relative flex gap-4 lg:flex-col">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-accent/50 bg-white/5 text-sm font-bold text-accent backdrop-blur-sm">
                   {step}
                 </span>
                 <div>
                   <h3 className="font-display text-lg font-semibold text-white">{t(titleKey)}</h3>
-                  <p className="mt-2 text-sm text-zinc-400 leading-relaxed">{t(descKey)}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-zinc-400">{t(descKey)}</p>
                 </div>
               </motion.div>
             ))}
@@ -188,45 +182,38 @@ export default function HomePage() {
       <SectionSlide id="geography">
         <SlideTitle>{t('home.geography')}</SlideTitle>
         <SlideSubtitle>{t('home.geographyDesc')}</SlideSubtitle>
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mt-8 flex justify-center"
-        >
-          <div className="rounded-2xl border border-border bg-surfaceElevated/60 px-8 py-6">
+        <div className="mt-8 flex justify-center">
+          <div className="rounded-2xl border border-white/10 bg-white/5 px-8 py-6 backdrop-blur-xl">
             <MapPin className="mx-auto text-accent" size={40} />
             <p className="mt-2 text-center text-sm text-zinc-400">Iași, Romania · Regional operations</p>
           </div>
-        </motion.div>
+        </div>
       </SectionSlide>
 
-      {/* Partners */}
+      {/* Partner-Ready Operations — trust micro-signals */}
       <SectionSlide id="partners">
         <SlideTitle>{t('home.partners')}</SlideTitle>
-        <SlideSubtitle>{t('home.partnersDesc')}</SlideSubtitle>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+        <p className="mt-2 max-w-2xl text-zinc-500">{t('home.partnersDesc')}</p>
+        <motion.ul
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true }}
-          className="mt-10 flex justify-center"
+          className="mt-10 flex flex-wrap justify-center gap-6 sm:gap-8"
         >
-          <div className="flex items-center gap-3 rounded-2xl border border-border bg-surfaceElevated/60 px-8 py-6">
-            <Users className="text-accent" size={36} />
-            <p className="text-zinc-400">Distributors · Wholesalers · Retail chains</p>
-          </div>
-        </motion.div>
+          {['home.trustB2B', 'home.trustContract', 'home.trustEU', 'home.trustDocs'].map((key) => (
+            <motion.li key={key} variants={staggerItem} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 backdrop-blur-sm">
+              <CheckCircle2 className="text-accent" size={20} />
+              <span className="text-zinc-300">{t(key)}</span>
+            </motion.li>
+          ))}
+        </motion.ul>
       </SectionSlide>
 
       {/* Final CTA */}
       <SectionSlide id="cta">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">{t('home.finalCta')}</h2>
+        <div className="text-center">
+          <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-white">{t('home.finalCta')}</h2>
           <p className="mt-4 text-zinc-400">{t('home.finalCtaDesc')}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
@@ -237,12 +224,12 @@ export default function HomePage() {
             </Link>
             <Link
               href="/order"
-              className="rounded-xl border border-border px-6 py-3 text-sm font-medium text-white hover:bg-white/5"
+              className="rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-xl hover:bg-white/10"
             >
               {t('home.ctaOrder')}
             </Link>
           </div>
-        </motion.div>
+        </div>
       </SectionSlide>
     </>
   );

@@ -34,7 +34,7 @@ export function SlideTitle({
   className?: string;
 }) {
   return (
-    <h2 className={`font-display text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl ${className}`}>
+    <h2 className={`font-display text-3xl font-bold leading-tight tracking-tight text-white ${className}`}>
       {children}
     </h2>
   );

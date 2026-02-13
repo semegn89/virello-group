@@ -22,7 +22,7 @@ body {
   color: #fafafa;
 }
 
-/* subtle noise overlay - optional */
+/* subtle noise overlay */
 .noise::before {
   content: '';
   position: fixed;
@@ -30,6 +30,20 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 1;
+}
+
+/* hero gradient animation - very slow */
+@keyframes hero-gradient {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.92; }
+}
+.hero-gradient-anim {
+  animation: hero-gradient 12s ease-in-out infinite;
+}
+
+/* smooth scroll snap */
+html.snap {
+  scroll-padding-top: 5rem;
 }
 
 /* focus visible for a11y */
